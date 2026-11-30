@@ -1,25 +1,30 @@
-# Teninlanimi — Portfolio
+# Teninlanimi Faith Olajide — Portfolio
 
-Personal data science portfolio built with Next.js and deployed on Vercel.
+Personal portfolio of an ML engineer working on ranking, NLP and forecasting in Python.
 
-## Edit the content
+**Live site:** https://teninlanimi-portfolio-e83w.vercel.app
 
-All text (bio, projects, notebooks, skills, contact links) lives in [`app/data.ts`](app/data.ts).
-Fill in `email`, `linkedin` and `resume` there to show those buttons. To add a résumé, drop
-`resume.pdf` into `public/` and set `resume: "/resume.pdf"`.
+## What's on it
+
+- **Featured research:** content refresh prioritisation at FlyRank, with client-grouped evaluation and a [published paper](https://teninlanimi.github.io/flyrank-internship-ml/)
+- **Projects:** fake news detection, Dangote Refinery IPO ROI model, academic outcome prediction, introvert vs extrovert classification and a stock price predictor
+- **Experience, skills, education** and a downloadable resume
+
+## Built with
+
+Next.js (App Router), Tailwind CSS v4 and TypeScript, deployed on Vercel.
 
 ## Run locally
 
 ```bash
 npm install
 npm run dev
-# open http://localhost:3000
 ```
 
-## Deploy to Vercel
+Then open http://localhost:3000.
 
-1. Push this repo to GitHub.
-2. Go to [vercel.com/new](https://vercel.com/new), sign in with GitHub and import `Teninlanimi_Portfolio`.
-3. Keep the defaults (Framework: Next.js) and click **Deploy**.
+## Edit the content
 
-Every push to `main` then redeploys automatically; other branches get preview URLs.
+All text (links, stats, projects, notebooks, experience, skills) lives in [`app/data.ts`](app/data.ts); the layout is in `app/page.tsx`. The avatar and resume are in `public/`.
+
+Pushing to `main` redeploys the live site on Vercel automatically; other branches get preview URLs.

@@ -1,117 +1,135 @@
 // All the portfolio text lives here. Edit this file to update the site.
 
-export const profile = {
-  name: "Teninlanimi",
-  role: "Data Scientist & ML Engineer",
-  tagline:
-    "I build machine learning models that are honest about their limits, and ship them as tools people can actually use.",
-  location: "Nigeria",
+export const LINKS = {
   github: "https://github.com/Teninlanimi",
-  // Fill these in to show the buttons; leave empty to hide them.
-  email: "",
-  linkedin: "",
-  resume: "", // e.g. "/resume.pdf" after adding the file to /public
+  linkedin: "https://www.linkedin.com/in/teninlanimi-faith-olajide-6b6b60236/",
+  email: "mailto:oteninlanimi@gmail.com",
+  paper: "https://teninlanimi.github.io/flyrank-internship-ml/",
+  resume: "/resume.pdf",
 };
 
-export const about = [
-  "I work end to end: framing the question, cleaning the data, choosing a model that can be explained, and deploying it as a web app or data pipeline with tests and monitoring around it.",
-  "I care about the part most projects skip, which is saying plainly what a model gets wrong. Every project below reports its weak spots next to its headline numbers.",
+export const stats = [
+  { value: "0.83", label: "Precision@20 on clients the model never saw" },
+  { value: "95.6%", label: "fake news accuracy, with a published stress test" },
+  { value: "6", label: "end-to-end ML projects on GitHub" },
+  { value: "1", label: "published research paper" },
 ];
 
-export type Metric = { value: string; label: string };
-
 export type Project = {
-  slug: string;
   title: string;
-  kicker: string;
-  summary: string;
-  highlights: string[];
-  metrics: Metric[];
-  stack: string[];
-  repo?: string;
+  kind: string;
+  blurb: string;
+  metrics: { value: string; label: string }[];
+  tags: string[];
+  repo: string;
   live?: string;
+  accent: "pink" | "teal" | "gold";
 };
 
 export const projects: Project[] = [
   {
-    slug: "dangote",
-    title: "Dangote Refinery IPO ROI Predictor",
-    kicker: "Live data product · Finance",
-    summary:
-      "A scenario model for the return on the Dangote Refinery public offer, built from sister companies' audited results because the refinery has only one profitable half-year of history.",
-    highlights: [
-      "Bull, base and bear cases benchmarked on Dangote Cement, the refinery's H1 2026 run-rate and Dangote Sugar",
-      "Twice-daily pipeline pulls Brent, petrol, diesel and USD/NGN, validates it, and stores it in PostgreSQL",
-      "Live 3-2-1 crack spread feeds the refinery's margin in the model",
-      "Runs free on Vercel + Neon with GitHub Actions; Docker-ready for AWS",
-    ],
+    title: "Fake News Detector",
+    kind: "NLP · Web app",
+    blurb:
+      "Word and character TF-IDF with a calibrated Linear SVC, served in a Flask app that returns a verdict and a confidence score. Every push retrains the model and must pass a 94% accuracy gate in CI.",
     metrics: [
-      { value: "≈ +55%", label: "probability-weighted 3-yr ROI (₦)" },
-      { value: "13.4×", label: "implied P/E at the offer price" },
-      { value: "4", label: "automated data checks per run" },
+      { value: "95.6%", label: "test accuracy" },
+      { value: "48.8%", label: "on unseen LIAR statements" },
     ],
-    stack: ["Python", "Flask", "PostgreSQL", "GitHub Actions", "Docker", "Vercel"],
+    tags: ["scikit-learn", "NLP", "Flask", "GitHub Actions"],
+    repo: "https://github.com/Teninlanimi/Fake-News-",
+    accent: "pink",
+  },
+  {
+    title: "Dangote Refinery IPO: ROI Model",
+    kind: "Finance · Live data product",
+    blurb:
+      "Projects returns on the ₦525 public offer using Dangote Cement and Dangote Sugar FY2025 results as bull and bear benchmarks. A twice-daily pipeline pulls Brent, petrol, diesel and USD/NGN, validates them, stores them in PostgreSQL and feeds a live crack spread into the model.",
+    metrics: [
+      { value: "+55%", label: "weighted 3-year ROI (₦)" },
+      { value: "13.4×", label: "implied P/E vs cement's 13.5×" },
+    ],
+    tags: ["Python", "Flask", "PostgreSQL", "GitHub Actions"],
     repo: "https://github.com/Teninlanimi/Dangote-Refinery-ROI-Predictor",
     live: "https://dangote-refinery-roi-predictor.vercel.app",
+    accent: "gold",
   },
   {
-    slug: "fake-news",
-    title: "Fake News Detector",
-    kicker: "NLP · Web app",
-    summary:
-      "Classifies a news article or headline as real or fake with a calibrated confidence score, and can search the web for coverage of the claim.",
-    highlights: [
-      "Compared logistic regression baselines with a word + character TF-IDF Linear SVC",
-      "Calibrated probabilities so the confidence score means something",
-      "Headline augmentation lifted a real headline's confidence from 25% to 79%",
-      "CI retrains on every push and blocks merges below 94% test accuracy",
-    ],
+    title: "Academic Outcome Prediction",
+    kind: "Classification · Streamlit",
+    blurb:
+      "Predicts whether a student will graduate, drop out or still be enrolled, from 4,424 university records. A Streamlit app shows the prediction and the probability of each outcome for advisers.",
     metrics: [
-      { value: "95.6%", label: "held-out accuracy" },
-      { value: "0.956", label: "F1 score" },
-      { value: "1,267", label: "test articles" },
-    ],
-    stack: ["Python", "scikit-learn", "Flask", "Transformers", "GitHub Actions"],
-    repo: "https://github.com/Teninlanimi/Fake-News-",
-  },
-  {
-    slug: "dropout",
-    title: "Student Dropout & Academic Success",
-    kicker: "Classification · Streamlit app",
-    summary:
-      "Predicts whether a university student will graduate, drop out or still be enrolled, so advisers can reach at-risk students early.",
-    highlights: [
-      "Random forest pipeline on 4,424 students and 19 features from the UCI dataset",
-      "Balanced class weights for the smaller Dropout and Enrolled groups",
-      "App shows each outcome's probability, not just a single label",
-      "Semester results drive 57% of feature importance",
-    ],
-    metrics: [
-      { value: "0.86", label: "dropout precision" },
+      { value: "0.74", label: "hold-out accuracy" },
       { value: "0.67", label: "dropout recall" },
-      { value: "73.9%", label: "overall accuracy" },
     ],
-    stack: ["Python", "scikit-learn", "Streamlit", "pandas"],
+    tags: ["Random Forest", "scikit-learn", "Streamlit"],
     repo: "https://github.com/Teninlanimi/academic-outcome-prediction",
+    accent: "teal",
   },
   {
-    slug: "flyrank",
-    title: "FlyRank ML Internship",
-    kicker: "Internship · Search ranking",
-    summary:
-      "Applied search intelligence on anonymized real Google Search data: what makes a page rank and get discovered.",
-    highlights: [
-      "Weekly research notebooks, from framing an ML task to a data contract",
-      "Readable, rule-like models before complex ones",
-      "Queried the full ~79M-row release with DuckDB without downloading it",
-    ],
+    title: "Introvert vs Extrovert",
+    kind: "Classification · Streamlit",
+    blurb:
+      "Predicts personality type from seven social habits with CatBoost, using class weights to handle a 74/26 imbalance and stratified 5-fold cross-validation, plus a Streamlit app.",
     metrics: [
-      { value: "~79M", label: "rows queried" },
-      { value: "Weekly", label: "graded deliverables" },
+      { value: "96.9%", label: "cross-validated accuracy" },
+      { value: "0.94", label: "introvert recall" },
     ],
-    stack: ["Python", "DuckDB", "pandas", "Google Colab"],
-    repo: "https://github.com/Teninlanimi/flyrank-interenship-ml",
+    tags: ["CatBoost", "Imbalanced data", "Streamlit"],
+    repo: "https://github.com/Teninlanimi/introvert-extrovert",
+    accent: "pink",
   },
+  {
+    title: "Stock Price Predictor",
+    kind: "Forecasting · Time series",
+    blurb:
+      "Next-day price forecasts from real Yahoo Finance data, with lag, momentum and volatility features and a leakage-free chronological split. None of the three models beat 'tomorrow = today', and the README says so.",
+    metrics: [
+      { value: "534", label: "unseen test days" },
+      { value: "Naive", label: "baseline wins, reported honestly" },
+    ],
+    tags: ["Time series", "scikit-learn", "yfinance"],
+    repo: "https://github.com/Teninlanimi/stock-price-predictor",
+    accent: "teal",
+  },
+];
+
+export const experience = [
+  {
+    role: "Machine Learning Engineer Intern",
+    org: "FlyRank AI",
+    dates: "Jun – Oct 2026",
+    points: [
+      "Built ranking models to prioritise declining web content for refresh, evaluated with Precision@K.",
+      "Validated on held-out clients and audited features for leakage; wrote up the results as a research paper.",
+    ],
+  },
+  {
+    role: "Data Operations Assistant",
+    org: "WellCrest Therapy",
+    dates: "Jan – Jun 2026",
+    points: ["Maintained structured client, scheduling and billing records; automated recurring email workflows."],
+  },
+  {
+    role: "Data Science Intern",
+    org: "NOTZERO Innovation Hub",
+    dates: "Jan – Dec 2025",
+    points: ["Built and evaluated classification and prediction models; turned findings into reports for non-technical teams."],
+  },
+  {
+    role: "Data Support Intern",
+    org: "Nigerian Institute for Social and Economic Research",
+    dates: "Jan – Jul 2023",
+    points: ["Cleaned and maintained survey, interview and laboratory research datasets."],
+  },
+];
+
+export const skills = [
+  { group: "Languages & data", items: ["Python", "SQL", "Pandas", "NumPy", "PostgreSQL", "DuckDB"] },
+  { group: "Machine learning", items: ["scikit-learn", "CatBoost", "XGBoost", "NLP (TF-IDF)", "Ranking"] },
+  { group: "Evaluation", items: ["Precision@K", "Grouped cross-validation", "Leakage audits", "Baselines"] },
+  { group: "Shipping", items: ["Flask", "Streamlit", "GitHub Actions", "Docker", "Quarto", "Git"] },
 ];
 
 export const notebooks = [
@@ -119,11 +137,6 @@ export const notebooks = [
     title: "Customer Churn Prediction",
     text: "Logistic regression on the IBM Telco dataset to flag customers likely to leave.",
     tags: ["Classification", "scikit-learn"],
-  },
-  {
-    title: "Introvert or Extrovert",
-    text: "Compared six classifiers, from Naive Bayes to random forest, on personality survey data.",
-    tags: ["Model comparison", "Pipelines"],
   },
   {
     title: "Supermarket Sales Analysis",
@@ -134,18 +147,5 @@ export const notebooks = [
     title: "Housing Data Visualization",
     text: "Explored what drives house prices with seaborn plots of size, rooms and location.",
     tags: ["Visualization", "seaborn"],
-  },
-];
-
-export const skills = [
-  { group: "Languages", items: ["Python", "SQL"] },
-  {
-    group: "Machine learning",
-    items: ["scikit-learn", "Hugging Face Transformers", "TF-IDF / NLP", "Model calibration", "Classification"],
-  },
-  { group: "Data", items: ["pandas", "NumPy", "DuckDB", "PostgreSQL", "matplotlib", "seaborn"] },
-  {
-    group: "Shipping",
-    items: ["Flask", "Streamlit", "Docker", "GitHub Actions", "Vercel", "Data validation"],
   },
 ];
