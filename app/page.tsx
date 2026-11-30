@@ -1,134 +1,5 @@
 import Image from "next/image";
-
-const LINKS = {
-  github: "https://github.com/Teninlanimi",
-  linkedin: "https://www.linkedin.com/in/teninlanimi-faith-olajide-6b6b60236/",
-  email: "mailto:oteninlanimi@gmail.com",
-  paper: "https://teninlanimi.github.io/flyrank-internship-ml/",
-  resume: "/resume.pdf",
-};
-
-const stats = [
-  { value: "0.83", label: "Precision@20 on clients the model never saw" },
-  { value: "95.6%", label: "fake news accuracy, with a published stress test" },
-  { value: "6", label: "end-to-end ML projects on GitHub" },
-  { value: "1", label: "published research paper" },
-];
-
-type Project = {
-  title: string;
-  kind: string;
-  blurb: string;
-  metrics: { value: string; label: string }[];
-  tags: string[];
-  repo: string;
-  accent: "pink" | "teal" | "gold";
-};
-
-const projects: Project[] = [
-  {
-    title: "Fake News Detector",
-    kind: "NLP · Web app",
-    blurb:
-      "Word and character TF-IDF with a calibrated Linear SVC, served in a Flask app that returns a verdict and a confidence score. Every push retrains the model and must pass a 94% accuracy gate in CI.",
-    metrics: [
-      { value: "95.6%", label: "test accuracy" },
-      { value: "48.8%", label: "on unseen LIAR statements" },
-    ],
-    tags: ["scikit-learn", "NLP", "Flask", "GitHub Actions"],
-    repo: "https://github.com/Teninlanimi/Fake-News-",
-    accent: "pink",
-  },
-  {
-    title: "Dangote Refinery IPO: ROI Model",
-    kind: "Finance · Scenario model",
-    blurb:
-      "Projects returns on the ₦525 public offer using Dangote Cement and Dangote Sugar FY2025 results as bull and bear benchmarks, with a Flask dashboard of live sliders for margin, P/E, growth and naira depreciation.",
-    metrics: [
-      { value: "+55%", label: "weighted 3-year ROI (₦)" },
-      { value: "13.4×", label: "implied P/E vs cement's 13.5×" },
-    ],
-    tags: ["Python", "Financial modelling", "Flask"],
-    repo: "https://github.com/Teninlanimi/Dangote-Refinery-ROI-Predictor",
-    accent: "gold",
-  },
-  {
-    title: "Academic Outcome Prediction",
-    kind: "Classification · Streamlit",
-    blurb:
-      "Predicts whether a student will graduate, drop out or still be enrolled, from 4,424 university records. A Streamlit app shows the prediction and the probability of each outcome for advisers.",
-    metrics: [
-      { value: "0.74", label: "hold-out accuracy" },
-      { value: "0.67", label: "dropout recall" },
-    ],
-    tags: ["Random Forest", "scikit-learn", "Streamlit"],
-    repo: "https://github.com/Teninlanimi/academic-outcome-prediction",
-    accent: "teal",
-  },
-  {
-    title: "Introvert vs Extrovert",
-    kind: "Classification · Streamlit",
-    blurb:
-      "Predicts personality type from seven social habits with CatBoost, using class weights to handle a 74/26 imbalance and stratified 5-fold cross-validation, plus a Streamlit app.",
-    metrics: [
-      { value: "96.9%", label: "cross-validated accuracy" },
-      { value: "0.94", label: "introvert recall" },
-    ],
-    tags: ["CatBoost", "Imbalanced data", "Streamlit"],
-    repo: "https://github.com/Teninlanimi/introvert-extrovert",
-    accent: "pink",
-  },
-  {
-    title: "Stock Price Predictor",
-    kind: "Forecasting · Time series",
-    blurb:
-      "Next-day price forecasts from real Yahoo Finance data, with lag, momentum and volatility features and a leakage-free chronological split. None of the three models beat 'tomorrow = today', and the README says so.",
-    metrics: [
-      { value: "534", label: "unseen test days" },
-      { value: "Naive", label: "baseline wins, reported honestly" },
-    ],
-    tags: ["Time series", "scikit-learn", "yfinance"],
-    repo: "https://github.com/Teninlanimi/stock-price-predictor",
-    accent: "teal",
-  },
-];
-
-const experience = [
-  {
-    role: "Machine Learning Engineer Intern",
-    org: "FlyRank AI",
-    dates: "Jun – Oct 2026",
-    points: [
-      "Built ranking models to prioritise declining web content for refresh, evaluated with Precision@K.",
-      "Validated on held-out clients and audited features for leakage; wrote up the results as a research paper.",
-    ],
-  },
-  {
-    role: "Data Operations Assistant",
-    org: "WellCrest Therapy",
-    dates: "Jan – Jun 2026",
-    points: ["Maintained structured client, scheduling and billing records; automated recurring email workflows."],
-  },
-  {
-    role: "Data Science Intern",
-    org: "NOTZERO Innovation Hub",
-    dates: "Jan – Dec 2025",
-    points: ["Built and evaluated classification and prediction models; turned findings into reports for non-technical teams."],
-  },
-  {
-    role: "Data Support Intern",
-    org: "Nigerian Institute for Social and Economic Research",
-    dates: "Jan – Jul 2023",
-    points: ["Cleaned and maintained survey, interview and laboratory research datasets."],
-  },
-];
-
-const skills = [
-  { group: "Languages & data", items: ["Python", "SQL", "Pandas", "NumPy"] },
-  { group: "Machine learning", items: ["scikit-learn", "CatBoost", "XGBoost", "NLP (TF-IDF)", "Ranking"] },
-  { group: "Evaluation", items: ["Precision@K", "Grouped cross-validation", "Leakage audits", "Baselines"] },
-  { group: "Shipping", items: ["Flask", "Streamlit", "GitHub Actions", "Quarto", "Git"] },
-];
+import { LINKS, experience, notebooks, projects, skills, stats } from "./data";
 
 const accentText = { pink: "text-pink", teal: "text-teal", gold: "text-gold" };
 const accentBar = { pink: "bg-pink", teal: "bg-teal", gold: "bg-gold" };
@@ -325,14 +196,26 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href={p.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition group-hover:decoration-pink"
-                >
-                  Code →
-                </a>
+                <div className="flex items-center gap-4">
+                  {p.live && (
+                    <a
+                      href={p.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`rounded-full border border-current px-3 py-1 text-sm font-medium ${accentText[p.accent]} transition hover:brightness-125`}
+                    >
+                      Live site ↗
+                    </a>
+                  )}
+                  <a
+                    href={p.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition group-hover:decoration-pink"
+                  >
+                    Code →
+                  </a>
+                </div>
               </div>
             </article>
           ))}
@@ -349,6 +232,25 @@ export default function Home() {
             </h3>
             <p className="mt-3 text-sm text-muted">Every project has its code, data notes and an honest README.</p>
           </a>
+        </div>
+
+        <div className="mt-14">
+          <p className="font-mono text-xs tracking-wider text-muted uppercase">Notebooks &amp; practice</p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            {notebooks.map((n) => (
+              <article key={n.title} className="flex flex-col rounded-xl border border-border bg-surface/60 p-5">
+                <h3 className="font-display text-base font-bold">{n.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{n.text}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {n.tags.map((t) => (
+                    <li key={t} className="rounded-full border border-border px-2.5 py-1 font-mono text-[11px] text-muted">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

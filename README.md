@@ -21,4 +21,10 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. Page content lives in `app/page.tsx`; the avatar and resume are in `public/`.
+Then open http://localhost:3000.
+
+## Edit the content
+
+All text (links, stats, projects, notebooks, experience, skills) lives in [`app/data.ts`](app/data.ts); the layout is in `app/page.tsx`. The avatar and resume are in `public/`.
+
+Pushing to `main` redeploys the live site on Vercel automatically; other branches get preview URLs.
