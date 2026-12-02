@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { LINKS, experience, notebooks, projects, skills, stats } from "./data";
+import CopyEmail from "./copy-email";
+import { LINKS, certifications, education, experience, notebooks, projects, skills, stats, volunteering } from "./data";
 
 const accentText = { pink: "text-pink", teal: "text-teal", gold: "text-gold" };
 const accentBar = { pink: "bg-pink", teal: "bg-teal", gold: "bg-gold" };
@@ -196,7 +197,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-4">
                   {p.live && (
                     <a
                       href={p.live}
@@ -205,6 +206,16 @@ export default function Home() {
                       className={`rounded-full border border-current px-3 py-1 text-sm font-medium ${accentText[p.accent]} transition hover:brightness-125`}
                     >
                       Live site ↗
+                    </a>
+                  )}
+                  {p.paper && (
+                    <a
+                      href={p.paper}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition group-hover:decoration-pink"
+                    >
+                      Paper →
                     </a>
                   )}
                   <a
@@ -294,13 +305,32 @@ export default function Home() {
             </div>
             <div className="rounded-2xl border border-border bg-surface p-6">
               <h3 className="font-display text-lg font-bold">Education</h3>
-              <p className="mt-3 text-sm">BSc Computer Science</p>
-              <p className="text-sm text-muted">Babcock University · 2020 – 2024</p>
+              <p className="mt-3 text-sm">{education.degree}</p>
+              <p className="text-sm text-muted">
+                {education.school} · {education.dates}
+              </p>
               <h3 className="mt-6 font-display text-lg font-bold">Certifications</h3>
-              <ul className="mt-3 space-y-1.5 text-sm text-muted">
-                <li>Anthropic AI Training: 20 certificates</li>
-                <li>AI Fundamentals, IBM</li>
-                <li>Certified Data Scientist, NOTZERO</li>
+              <ul className="mt-3 space-y-2.5 text-sm">
+                {certifications.map((c) => (
+                  <li key={c.name}>
+                    {c.name}
+                    <span className="block text-xs text-muted">
+                      {c.issuer} · {c.date}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-6 font-display text-lg font-bold">Volunteering</h3>
+              <ul className="mt-3 space-y-2.5 text-sm">
+                {volunteering.map((v) => (
+                  <li key={v.role}>
+                    {v.role}
+                    <span className="block text-xs text-muted">
+                      {v.org} · {v.date}
+                    </span>
+                    <span className="mt-1 block text-muted">{v.text}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -339,6 +369,7 @@ export default function Home() {
               GitHub
             </a>
           </div>
+          <CopyEmail email={LINKS.email.replace("mailto:", "")} />
         </div>
       </section>
 
