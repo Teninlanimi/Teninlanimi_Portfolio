@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { LINKS, experience, notebooks, projects, skills, stats } from "./data";
+import { LINKS, certifications, education, experience, notebooks, projects, skills, stats } from "./data";
 
 const accentText = { pink: "text-pink", teal: "text-teal", gold: "text-gold" };
 const accentBar = { pink: "bg-pink", teal: "bg-teal", gold: "bg-gold" };
@@ -304,13 +304,20 @@ export default function Home() {
             </div>
             <div className="rounded-2xl border border-border bg-surface p-6">
               <h3 className="font-display text-lg font-bold">Education</h3>
-              <p className="mt-3 text-sm">BSc Computer Science</p>
-              <p className="text-sm text-muted">Babcock University · 2020 – 2024</p>
+              <p className="mt-3 text-sm">{education.degree}</p>
+              <p className="text-sm text-muted">
+                {education.school} · {education.dates}
+              </p>
               <h3 className="mt-6 font-display text-lg font-bold">Certifications</h3>
-              <ul className="mt-3 space-y-1.5 text-sm text-muted">
-                <li>Anthropic AI Training: 20 certificates</li>
-                <li>AI Fundamentals, IBM</li>
-                <li>Certified Data Scientist, NOTZERO</li>
+              <ul className="mt-3 space-y-2.5 text-sm">
+                {certifications.map((c) => (
+                  <li key={c.name}>
+                    {c.name}
+                    <span className="block text-xs text-muted">
+                      {c.issuer} · {c.date}
+                    </span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

@@ -103,41 +103,72 @@ export const experience = [
     org: "FlyRank AI",
     dates: "Jun – Oct 2026",
     points: [
-      "Built ranking models to prioritise declining web content for refresh, evaluated with Precision@K.",
-      "Validated on held-out clients and audited features for leakage; wrote up the results as a research paper.",
+      "Built ranking models in Python and scikit-learn to prioritise declining website content for refresh, evaluated with Precision@K.",
+      "Compared Logistic Regression, Decision Tree and Random Forest against baselines to judge which approach actually improved prioritisation.",
+      "Re-evaluated with client-level holdout validation so results reflected unseen clients, not memorised ones.",
+      "Ran a feature-leakage and data-lineage audit to confirm every input was available at prediction time; wrote the work up as a research paper.",
     ],
   },
   {
     role: "Data Operations Assistant",
     org: "WellCrest Therapy",
     dates: "Jan – Jun 2026",
-    points: ["Maintained structured client, scheduling and billing records; automated recurring email workflows."],
+    points: [
+      "Maintained structured client, scheduling and billing records with high accuracy and confidentiality.",
+      "Automated recurring email workflows and supported routine reporting.",
+    ],
   },
   {
     role: "Data Science Intern",
     org: "NOTZERO Innovation Hub",
     dates: "Jan – Dec 2025",
-    points: ["Built and evaluated classification and prediction models; turned findings into reports for non-technical teams."],
+    points: [
+      "Built and evaluated classification and prediction models in Python and scikit-learn.",
+      "Performed data cleaning, exploratory analysis and feature engineering on structured datasets.",
+      "Built visualisations and reports that turned model findings into decisions for non-technical stakeholders.",
+    ],
   },
   {
     role: "Data Support Intern",
-    org: "Nigerian Institute for Social and Economic Research",
+    org: "Nigerian Institute for Social and Economic Research (NISER)",
     dates: "Jan – Jul 2023",
-    points: ["Cleaned and maintained survey, interview and laboratory research datasets."],
+    points: [
+      "Entered, cleaned and maintained large survey, interview and laboratory research datasets.",
+      "Documented research data and prepared structured reports for researchers.",
+    ],
   },
 ];
 
 export const skills = [
-  { group: "Languages & data", items: ["Python", "SQL", "Pandas", "NumPy", "PostgreSQL", "DuckDB"] },
-  { group: "Machine learning", items: ["scikit-learn", "CatBoost", "XGBoost", "NLP (TF-IDF)", "Ranking"] },
-  { group: "Evaluation", items: ["Precision@K", "Grouped cross-validation", "Leakage audits", "Baselines"] },
-  { group: "Shipping", items: ["Flask", "Streamlit", "GitHub Actions", "Docker", "Quarto", "Git"] },
+  { group: "Languages & data", items: ["Python", "SQL", "Pandas", "NumPy", "PostgreSQL", "DuckDB", "Excel"] },
+  {
+    group: "Machine learning",
+    items: ["scikit-learn", "CatBoost", "XGBoost", "Classification", "Regression", "Ranking", "NLP (TF-IDF)", "Feature engineering", "Hyperparameter tuning"],
+  },
+  { group: "Evaluation", items: ["Precision@K", "Holdout & group-level validation", "Leakage & data-lineage audits", "Baselines"] },
+  { group: "Shipping & tools", items: ["Flask", "Streamlit", "GitHub Actions", "Docker", "Quarto", "Git", "Jupyter"] },
+  { group: "Visualisation", items: ["Matplotlib", "Seaborn", "Power BI", "Tableau"] },
+];
+
+export const education = {
+  degree: "BSc Computer Science",
+  school: "Babcock University, Ogun State, Nigeria",
+  dates: "2020 – 2024",
+};
+
+export const certifications = [
+  { name: "Introduction to AI Agents", issuer: "Mercor", date: "Oct 2026" },
+  { name: "Anthropic AI Training (20 certificates)", issuer: "Anthropic", date: "Oct 2026" },
+  { name: "Data Science Job Simulation", issuer: "British Airways / Forage", date: "Jun 2026" },
+  { name: "Data Analytics Job Simulation", issuer: "Deloitte / Forage", date: "Jun 2026" },
+  { name: "AI Fundamentals", issuer: "IBM", date: "May 2026" },
+  { name: "Certified Data Scientist", issuer: "NOTZERO", date: "Nov 2025" },
 ];
 
 export const notebooks = [
   {
     title: "Customer Churn Prediction",
-    text: "Logistic regression on the IBM Telco dataset to flag customers likely to leave.",
+    text: "Churn classifier on the IBM Telco dataset, with preprocessing, feature engineering and hyperparameter tuning.",
     tags: ["Classification", "scikit-learn"],
   },
   {
