@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CopyEmail from "./copy-email";
 import { LINKS, certifications, education, experience, notebooks, projects, skills, stats, volunteering } from "./data";
 
 const accentText = { pink: "text-pink", teal: "text-teal", gold: "text-gold" };
@@ -368,6 +369,7 @@ export default function Home() {
               GitHub
             </a>
           </div>
+          <CopyEmail email={LINKS.email.replace("mailto:", "")} />
         </div>
       </section>
 
