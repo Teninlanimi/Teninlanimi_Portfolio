@@ -196,7 +196,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-4">
                   {p.live && (
                     <a
                       href={p.live}
@@ -205,6 +205,16 @@ export default function Home() {
                       className={`rounded-full border border-current px-3 py-1 text-sm font-medium ${accentText[p.accent]} transition hover:brightness-125`}
                     >
                       Live site ↗
+                    </a>
+                  )}
+                  {p.paper && (
+                    <a
+                      href={p.paper}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition group-hover:decoration-pink"
+                    >
+                      Paper →
                     </a>
                   )}
                   <a

@@ -7,7 +7,7 @@ Personal portfolio of an ML engineer working on ranking, NLP and forecasting in 
 ## What's on it
 
 - **Featured research:** content refresh prioritisation at FlyRank, with client-grouped evaluation and a [published paper](https://teninlanimi.github.io/flyrank-internship-ml/)
-- **Projects:** fake news detection, Dangote Refinery IPO ROI model, academic outcome prediction, introvert vs extrovert classification and a stock price predictor
+- **Projects:** fake news detection, Dangote Refinery IPO ROI model (with a working paper), academic outcome prediction, introvert vs extrovert classification and a stock price predictor
 - **Experience, skills, education** and a downloadable resume
 
 ## Built with

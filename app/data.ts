@@ -12,7 +12,7 @@ export const stats = [
   { value: "0.83", label: "Precision@20 on clients the model never saw" },
   { value: "95.6%", label: "fake news accuracy, with a published stress test" },
   { value: "6", label: "end-to-end ML projects on GitHub" },
-  { value: "1", label: "published research paper" },
+  { value: "2", label: "research papers: one published, one working paper" },
 ];
 
 export type Project = {
@@ -23,6 +23,7 @@ export type Project = {
   tags: string[];
   repo: string;
   live?: string;
+  paper?: string;
   accent: "pink" | "teal" | "gold";
 };
 
@@ -42,16 +43,17 @@ export const projects: Project[] = [
   },
   {
     title: "Dangote Refinery IPO: ROI Model",
-    kind: "Finance · Live data product",
+    kind: "Finance · Working paper · Live app",
     blurb:
-      "Projects returns on the ₦525 public offer using Dangote Cement and Dangote Sugar FY2025 results as bull and bear benchmarks. A twice-daily pipeline pulls Brent, petrol, diesel and USD/NGN, validates them, stores them in PostgreSQL and feeds a live crack spread into the model.",
+      "How do you price a refinery with one profitable half-year? Bull and bear cases are anchored on Dangote Cement and Dangote Sugar FY2025 results, and a validated twice-daily pipeline links the model to Brent, the 3-2-1 crack spread and the naira. The offer implies 13.3× annualised profit, close to Cement's 13.5×. Written up as a working paper.",
     metrics: [
-      { value: "+55%", label: "weighted 3-year ROI (₦)" },
-      { value: "13.4×", label: "implied P/E vs cement's 13.5×" },
+      { value: "+55.4%", label: "weighted 3-year ROI (₦) at the offer" },
+      { value: "+30.3%", label: "after Nov 2026 crack-spread squeeze" },
     ],
     tags: ["Python", "Flask", "PostgreSQL", "GitHub Actions"],
     repo: "https://github.com/Teninlanimi/Dangote-Refinery-ROI-Predictor",
     live: "https://dangote-refinery-roi-predictor.vercel.app",
+    paper: "https://github.com/Teninlanimi/Dangote-Refinery-ROI-Predictor/blob/main/paper/dangote-refinery-ipo-paper.md",
     accent: "gold",
   },
   {
