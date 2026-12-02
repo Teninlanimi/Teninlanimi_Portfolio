@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { LINKS, certifications, education, experience, notebooks, projects, skills, stats } from "./data";
+import { LINKS, certifications, education, experience, notebooks, projects, skills, stats, volunteering } from "./data";
 
 const accentText = { pink: "text-pink", teal: "text-teal", gold: "text-gold" };
 const accentBar = { pink: "bg-pink", teal: "bg-teal", gold: "bg-gold" };
@@ -316,6 +316,18 @@ export default function Home() {
                     <span className="block text-xs text-muted">
                       {c.issuer} · {c.date}
                     </span>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-6 font-display text-lg font-bold">Volunteering</h3>
+              <ul className="mt-3 space-y-2.5 text-sm">
+                {volunteering.map((v) => (
+                  <li key={v.role}>
+                    {v.role}
+                    <span className="block text-xs text-muted">
+                      {v.org} · {v.date}
+                    </span>
+                    <span className="mt-1 block text-muted">{v.text}</span>
                   </li>
                 ))}
               </ul>

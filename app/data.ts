@@ -103,10 +103,9 @@ export const experience = [
     org: "FlyRank AI",
     dates: "Jun – Oct 2026",
     points: [
-      "Built ranking models in Python and scikit-learn to prioritise declining website content for refresh, evaluated with Precision@K.",
-      "Compared Logistic Regression, Decision Tree and Random Forest against baselines to judge which approach actually improved prioritisation.",
-      "Re-evaluated with client-level holdout validation so results reflected unseen clients, not memorised ones.",
-      "Ran a feature-leakage and data-lineage audit to confirm every input was available at prediction time; wrote the work up as a research paper.",
+      "Built and compared Logistic Regression, Decision Tree and Random Forest ranking models in Python and scikit-learn to prioritise declining website content for human review, on about 30,000 records across 32 clients.",
+      "Logistic Regression achieved the best Precision@20 (about 0.83), ahead of Random Forest (0.76), Decision Tree (0.47) and a rule-based baseline (0.43).",
+      "Caught clients appearing in both training and test data, re-evaluated with client-grouped validation, audited features for leakage, and wrote the work up as a research paper.",
     ],
   },
   {
@@ -123,9 +122,8 @@ export const experience = [
     org: "NOTZERO Innovation Hub",
     dates: "Jan – Dec 2025",
     points: [
-      "Built and evaluated classification and prediction models in Python and scikit-learn.",
-      "Performed data cleaning, exploratory analysis and feature engineering on structured datasets.",
-      "Built visualisations and reports that turned model findings into decisions for non-technical stakeholders.",
+      "Built and evaluated classification and prediction models in Python and scikit-learn, including data cleaning, exploratory analysis and feature engineering on structured datasets.",
+      "Turned model findings into visualisations and reports that non-technical stakeholders could act on.",
     ],
   },
   {
@@ -133,20 +131,23 @@ export const experience = [
     org: "Nigerian Institute for Social and Economic Research (NISER)",
     dates: "Jan – Jul 2023",
     points: [
-      "Entered, cleaned and maintained large survey, interview and laboratory research datasets.",
+      "Entered, cleaned and maintained large survey, interview and laboratory research datasets in specialised databases.",
       "Documented research data and prepared structured reports for researchers.",
     ],
   },
 ];
 
 export const skills = [
-  { group: "Languages & data", items: ["Python", "SQL", "Pandas", "NumPy", "PostgreSQL", "DuckDB", "Excel"] },
+  { group: "Languages & data", items: ["Python", "SQL", "Pandas", "NumPy", "Excel", "PostgreSQL", "DuckDB"] },
   {
     group: "Machine learning",
-    items: ["scikit-learn", "CatBoost", "XGBoost", "Classification", "Regression", "Ranking", "NLP (TF-IDF)", "Feature engineering", "Hyperparameter tuning"],
+    items: ["scikit-learn", "Logistic Regression", "Random Forest", "CatBoost", "XGBoost", "Classification", "Regression", "Ranking", "NLP (TF-IDF)"],
   },
-  { group: "Evaluation", items: ["Precision@K", "Holdout & group-level validation", "Leakage & data-lineage audits", "Baselines"] },
-  { group: "Shipping & tools", items: ["Flask", "Streamlit", "GitHub Actions", "Docker", "Quarto", "Git", "Jupyter"] },
+  {
+    group: "Evaluation & analysis",
+    items: ["Precision@K", "GroupKFold validation", "Leakage audits", "Feature engineering", "Data cleaning", "Baselines"],
+  },
+  { group: "Shipping & tools", items: ["Flask", "Streamlit", "GitHub Actions", "Docker", "Git", "Jupyter", "Quarto"] },
   { group: "Visualisation", items: ["Matplotlib", "Seaborn", "Power BI", "Tableau"] },
 ];
 
@@ -157,18 +158,25 @@ export const education = {
 };
 
 export const certifications = [
-  { name: "Introduction to AI Agents", issuer: "Mercor", date: "Oct 2026" },
-  { name: "Anthropic AI Training (20 certificates)", issuer: "Anthropic", date: "Oct 2026" },
-  { name: "Data Science Job Simulation", issuer: "British Airways / Forage", date: "Jun 2026" },
-  { name: "Data Analytics Job Simulation", issuer: "Deloitte / Forage", date: "Jun 2026" },
+  { name: "Machine Learning Internship Program (Certificate of Completion)", issuer: "FlyRank.ai", date: "2026" },
   { name: "AI Fundamentals", issuer: "IBM", date: "May 2026" },
   { name: "Certified Data Scientist", issuer: "NOTZERO", date: "Nov 2025" },
+  { name: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", date: "Jul 2023" },
+];
+
+export const volunteering = [
+  {
+    role: "Girls-in-STEM Advocacy",
+    org: "Tech4Dev Community",
+    date: "2026",
+    text: "Encouraged girls to explore STEM, AI and technology careers as part of the International Day of the Girl Child drive.",
+  },
 ];
 
 export const notebooks = [
   {
     title: "Customer Churn Prediction",
-    text: "Churn classifier on the IBM Telco dataset, with preprocessing, feature engineering and hyperparameter tuning.",
+    text: "Logistic regression on the IBM Telco dataset to flag customers likely to leave.",
     tags: ["Classification", "scikit-learn"],
   },
   {
